@@ -13,7 +13,7 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>inMediaVeritas — Overte pravosť správ, kryptograficky</title>
-  <meta name="description" content="inMediaVeritas ukladá médiá do IPFS a on-chain záznamov na Ethereum, následne necháva miestnych svedkov potvrdiť ich pravosť pomocou dôkazov s nulovým vedomím o oprávnenosti — nielen na základe redakčnej dôvery.">
+  <meta name="description" content="inMediaVeritas ukladá médiá do IPFS a on-chain záznamov na Ethereum, následne necháva miestnych svedkov potvrdiť ich pravosť pomocou zero-knowledge dôkazov o oprávnenosti — nielen na základe redakčnej dôvery.">
   <meta property="og:title" content="inMediaVeritas — Overte pravosť správ, kryptograficky">
   <meta property="og:description" content="Vrstva overovania pre žurnalistiku, postavená na on-chain záznamoch pôvodu, IPFS a dôkazoch oprávnenosti svedkov typu zk-SNARK.">
   <meta property="og:image" content="../imgs/logo_withText.svg">
@@ -60,7 +60,7 @@
     <section class="hero">
       <span class="eyebrow">Infraštruktúra pôvodu médií</span>
       <h1>Overte pravosť správ,<br>kryptograficky.</h1>
-      <p>inMediaVeritas ukladá médiá do IPFS a on-chain záznamu v momente ich zachytenia, následne ich nechá potvrdiť miestnymi svedkami — tí dokazujú svoju oprávnenosť hlasovať pomocou dôkazov s nulovým vedomím, bez odhalenia svojej identity, namiesto toho, aby ste museli jednoducho dôverovať menu autora.</p>
+      <p>inMediaVeritas ukladá médiá do IPFS a on-chain záznamu v momente ich zachytenia, následne ich nechá potvrdiť miestnymi svedkami — tí dokazujú svoju oprávnenosť hlasovať pomocou zero-knowledge dôkazov, bez odhalenia svojej identity, namiesto toho, aby ste museli jednoducho dôverovať menu pod článkom.</p>
       <div class="d-flex gap-3 justify-content-center flex-wrap">
         <a href="#demo" class="btn-primary-custom">Vyskúšať demo overenia</a>
         <a href="subscribe.html" class="btn-secondary-custom">Pre redakcie</a>
@@ -90,14 +90,14 @@
             <div class="card-custom">
               <div class="card-number">Reportéri</div>
               <h3>Terénni reportéri</h3>
-              <p>Zaznamenávajú originálne médiá priamo na mieste a odosielajú ich spolu s kryptografickým hashom a dôkazom identity s nulovým vedomím, v momente, keď sa príbeh odohráva.</p>
+              <p>Zaznamenávajú originálne médiá priamo na mieste a odosielajú ich spolu s kryptografickým hashom a zero-knowledge dôkazom identity, v momente, keď sa príbeh odohráva.</p>
             </div>
           </div>
           <div class="col-12 col-md-4">
             <div class="card-custom">
               <div class="card-number">Miestni svedkovia</div>
               <h3>Ľudia v blízkosti udalosti</h3>
-              <p>Potvrdzujú alebo spochybňujú, čo sa stalo, hlasovaním on-chain, deduplikovaným pomocou hashu odvodeného z poverenia, aby nikto nehlasoval dvakrát. Plne anonymné dôkazy viazané na polohu sú overené v obvodoch a ako ďalšie sú na pláne, aby sa dostali do aplikácie.</p>
+              <p>Potvrdzujú alebo spochybňujú, čo sa stalo, hlasovaním on-chain, deduplikovaným pomocou hashu odvodeného z poverenia, aby nikto nehlasoval dvakrát. Plne anonymné, na polohu viazané dôkazy sú už overené v kryptografických obvodoch a čoskoro podľa plánu pribudnú aj priamo do aplikácie.</p>
             </div>
           </div>
           <div class="col-12 col-md-4">
@@ -126,7 +126,7 @@
           </span>
           <span class="flow-step-index">Krok 01</span>
           <h3>Zachytenie a hash</h3>
-          <p>Reportér odošle originálny článok alebo médium. V momente zachytenia je opatrené kryptografickým odtlačkom (hashom).</p>
+          <p>Reportér odošle originálny článok alebo médium. Obsah je v momente zachytenia opatrený kryptografickým odtlačkom (hashom).</p>
         </div>
         <div class="flow-step">
           <span class="flow-step-icon" aria-hidden="true">
@@ -134,7 +134,7 @@
           </span>
           <span class="flow-step-index">Krok 02</span>
           <h3>Uloženie do IPFS</h3>
-          <p>Obsah a jeho hash sú uložené (pinnuté) do IPFS. Jeho content ID je samoverifikačný odtlačok — ktokoľvek si môže overiť zhodu súboru bez ohľadu na to, kto ho poskytuje.</p>
+          <p>Obsah a jeho hash sú uložené (pinnuté) do IPFS. Jeho content ID je jedinečný odtlačok obsahu — ktokoľvek si môže overiť zhodu súboru bez ohľadu na to, kto ho poskytuje.</p>
         </div>
         <div class="flow-step">
           <span class="flow-step-icon" aria-hidden="true">
@@ -207,7 +207,7 @@
       <div class="container">
         <span class="eyebrow">Pod kapotou</span>
         <h2 class="section-title">Architektúra systému</h2>
-        <p class="section-subtitle mx-auto">Celá cesta od reportéra a svedka až po publikovaný článok a verejného čitateľa — vrátane toho, kde do procesu vstupujú dôkazy s nulovým vedomím a on-chain záznamy.</p>
+        <p class="section-subtitle mx-auto">Celá cesta od reportéra a svedka až po publikovaný článok a verejného čitateľa — vrátane toho, kde do procesu vstupujú zero-knowledge dôkazy a on-chain záznamy.</p>
         <div class="row justify-content-center">
           <div class="col-12 col-md-10">
             <div class="arch-panel">
