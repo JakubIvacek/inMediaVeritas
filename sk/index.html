@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme');
+      if (t !== 'dark' && t !== 'light') {
+        t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>inMediaVeritas — Overte pravosť správ, kryptograficky</title>
+  <meta name="description" content="inMediaVeritas ukladá médiá do IPFS a on-chain záznamov na Ethereum, následne necháva miestnych svedkov potvrdiť ich pravosť pomocou dôkazov s nulovým vedomím o oprávnenosti — nielen na základe redakčnej dôvery.">
+  <meta property="og:title" content="inMediaVeritas — Overte pravosť správ, kryptograficky">
+  <meta property="og:description" content="Vrstva overovania pre žurnalistiku, postavená na on-chain záznamoch pôvodu, IPFS a dôkazoch oprávnenosti svedkov typu zk-SNARK.">
+  <meta property="og:image" content="../imgs/logo_withText.svg">
+  <meta property="og:type" content="website">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../maincss.css" rel="stylesheet">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Preskočiť na obsah</a>
+
+  <!-- Navigation -->
+  <nav class="navbar-custom">
+    <div class="nav-brand">
+      <img src="../imgs/logo-light.png" class="navbar-logo theme-logo-light" alt="inMediaVeritas">
+      <img src="../imgs/logo-on-dark.png" class="navbar-logo theme-logo-dark" alt="inMediaVeritas">
+      <span class="navbar-brand-text">inMediaVeritas</span>
+    </div>
+    <div class="nav-right">
+      <a href="../index.html" class="lang-toggle-btn" aria-label="Switch to English">EN</a>
+      <button class="theme-toggle-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Prepnúť tmavý režim">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v3M12 18.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      <button class="nav-hamburger" id="navHamburger" onclick="toggleNav()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-menu">
+        <a href="index.html" class="nav-link-custom active first-link">Domov</a>
+        <a href="#how-it-works" class="nav-link-custom">Ako to funguje</a>
+        <a href="#trust" class="nav-link-custom">Technológia</a>
+        <a href="team.html" class="nav-link-custom">Tím</a>
+        <a href="https://github.com/InMediaVeritas/Documentation" class="nav-link-custom" target="_blank">Dokumentácia</a>
+        <a href="subscribe.html" class="nav-subscribe-btn">Odoberať</a>
+      </div>
+    </div>
+  </nav>
+  <script src="../nav.js"></script>
+  <script src="../theme.js"></script>
+
+  <main id="main">
+
+    <!-- Hero -->
+    <section class="hero">
+      <span class="eyebrow">Infraštruktúra pôvodu médií</span>
+      <h1>Overte pravosť správ,<br>kryptograficky.</h1>
+      <p>inMediaVeritas ukladá médiá do IPFS a on-chain záznamu v momente ich zachytenia, následne ich nechá potvrdiť miestnymi svedkami — tí dokazujú svoju oprávnenosť hlasovať pomocou dôkazov s nulovým vedomím, bez odhalenia svojej identity, namiesto toho, aby ste museli jednoducho dôverovať menu autora.</p>
+      <div class="d-flex gap-3 justify-content-center flex-wrap">
+        <a href="#demo" class="btn-primary-custom">Vyskúšať demo overenia</a>
+        <a href="subscribe.html" class="btn-secondary-custom">Pre redakcie</a>
+      </div>
+
+      <div class="trust-strip">
+        <span class="trust-strip-label">Postavené na recenzovanej kryptografii, nie na marketingových tvrdeniach</span>
+        <div class="tech-chips">
+          <span class="tech-chip">Groth16 / BN254 zk-SNARKs</span>
+          <span class="tech-chip">IPFS (Kubo)</span>
+          <span class="tech-chip">Smart kontrakty Ethereum</span>
+        </div>
+        <a href="https://github.com/InMediaVeritas/Documentation" class="paper-link" target="_blank">Článok odoslaný na IEEE BRAINS 2026 →</a>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Who it's for -->
+    <section class="section text-center" id="who">
+      <span class="eyebrow">Kto sa podieľa</span>
+      <h2 class="section-title">Tri role, jeden overovací záznam</h2>
+      <p class="section-subtitle mx-auto">Reportéri, miestni svedkovia a spravodajské agentúry zohrávajú každý svoju úlohu — o pravdivosti nerozhoduje žiadny z nich sám.</p>
+      <div class="container">
+        <div class="row g-4 justify-content-center">
+          <div class="col-12 col-md-4">
+            <div class="card-custom">
+              <div class="card-number">Reportéri</div>
+              <h3>Terénni reportéri</h3>
+              <p>Zaznamenávajú originálne médiá priamo na mieste a odosielajú ich spolu s kryptografickým hashom a dôkazom identity s nulovým vedomím, v momente, keď sa príbeh odohráva.</p>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="card-custom">
+              <div class="card-number">Miestni svedkovia</div>
+              <h3>Ľudia v blízkosti udalosti</h3>
+              <p>Potvrdzujú alebo spochybňujú, čo sa stalo, hlasovaním on-chain, deduplikovaným pomocou hashu odvodeného z poverenia, aby nikto nehlasoval dvakrát. Plne anonymné dôkazy viazané na polohu sú overené v obvodoch a ako ďalšie sú na pláne, aby sa dostali do aplikácie.</p>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="card-custom">
+              <div class="card-number">Spravodajské agentúry</div>
+              <h3>Editori a redakcie</h3>
+              <p>Overujú pôvod a konsenzus svedkov pred publikovaním. Odber prúdu overených príbehov je plánovaný, zatiaľ nie je spustený.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- How it works -->
+    <section class="section text-center" id="how-it-works">
+      <span class="eyebrow">Ako funguje overovanie</span>
+      <h2 class="section-title">Od príbehu k on-chain dôkazu</h2>
+      <p class="section-subtitle mx-auto">Štyri kroky spájajú originálne médiá reportéra s verejným, nedotknuteľným záznamom — zrozumiteľným na prvý pohľad a overiteľným kýmkoľvek.</p>
+
+      <div class="flow-diagram">
+        <div class="flow-step">
+          <span class="flow-step-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+          </span>
+          <span class="flow-step-index">Krok 01</span>
+          <h3>Zachytenie a hash</h3>
+          <p>Reportér odošle originálny článok alebo médium. V momente zachytenia je opatrené kryptografickým odtlačkom (hashom).</p>
+        </div>
+        <div class="flow-step">
+          <span class="flow-step-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"/><path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
+          </span>
+          <span class="flow-step-index">Krok 02</span>
+          <h3>Uloženie do IPFS</h3>
+          <p>Obsah a jeho hash sú uložené (pinnuté) do IPFS. Jeho content ID je samoverifikačný odtlačok — ktokoľvek si môže overiť zhodu súboru bez ohľadu na to, kto ho poskytuje.</p>
+        </div>
+        <div class="flow-step">
+          <span class="flow-step-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          </span>
+          <span class="flow-step-index">Krok 03</span>
+          <h3>Generovanie zk-dôkazu</h3>
+          <p>Groth16 zk-SNARK dokazuje, že odosielateľ vlastní platné poverenie vydané autoritou — bez odhalenia jeho identity.</p>
+        </div>
+        <div class="flow-step">
+          <span class="flow-step-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="18" height="8" rx="1.5"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/><circle cx="12" cy="14" r="1.4"/></svg>
+          </span>
+          <span class="flow-step-index">Krok 04</span>
+          <h3>Zápis on-chain</h3>
+          <p>Dôkaz a záznam sú zapísané do smart kontraktu kompatibilného s Ethereom — overiteľné akýmkoľvek čitateľom; dnes beží na lokálnom testovacom reťazci, kým sa proof-of-concept posúva smerom k verejnému nasadeniu.</p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Trust signals -->
+    <section class="section" id="trust">
+      <div class="container">
+        <div class="text-center">
+          <span class="eyebrow">Overiteľné, nielen tvrdené</span>
+          <h2 class="section-title">Prečo nám nemusíte len tak veriť na slovo</h2>
+          <p class="section-subtitle mx-auto">Každé tvrdenie tu je overiteľné: článok, dokumentácia aj presná použitá kryptografia.</p>
+        </div>
+
+        <div class="trust-grid">
+          <div class="trust-panel">
+            <h3>Technická špecifikácia</h3>
+            <ul class="spec-list">
+              <li><span class="spec-key">Dôkazový systém</span><span class="spec-val">Groth16 zk-SNARK</span></li>
+              <li><span class="spec-key">Dôkazová krivka</span><span class="spec-val">BN254</span></li>
+              <li><span class="spec-key">Krivka v obvode</span><span class="spec-val">Baby Jubjub</span></li>
+              <li><span class="spec-key">Úložisko obsahu</span><span class="spec-val">IPFS · Kubo</span></li>
+              <li><span class="spec-key">Overovacia vrstva</span><span class="spec-val">Smart kontrakty Ethereum</span></li>
+              <li><span class="spec-key">Identita svedka</span><span class="spec-val">Nikdy neodhalená on-chain</span></li>
+            </ul>
+            <p class="trust-note">Žiadna neprehľadná čierna skrinka: rovnaké primitíva, aké sa používajú v produkčných zk-rollupoch, tu aplikované na pôvod médií namiesto transakcií.</p>
+          </div>
+
+          <div class="trust-links">
+            <a href="https://github.com/InMediaVeritas/Documentation" class="trust-link-item" target="_blank">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5"/><path d="M6 3h8l5 5v13H6z"/><path d="M9 13h6M9 17h6M9 9h2"/></svg>
+              <span>
+                <span class="trust-link-title">Dokumentácia a článok</span>
+                <span class="trust-link-sub">Technická dokumentácia a príspevok pre IEEE BRAINS 2026</span>
+              </span>
+            </a>
+            <a href="team.html" class="trust-link-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>
+              <span>
+                <span class="trust-link-title">Spoznajte tím</span>
+                <span class="trust-link-sub">Bezpečnostní výskumníci a inžinieri stojaci za protokolom</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Technical architecture -->
+    <section class="section text-center">
+      <div class="container">
+        <span class="eyebrow">Pod kapotou</span>
+        <h2 class="section-title">Architektúra systému</h2>
+        <p class="section-subtitle mx-auto">Celá cesta od reportéra a svedka až po publikovaný článok a verejného čitateľa — vrátane toho, kde do procesu vstupujú dôkazy s nulovým vedomím a on-chain záznamy.</p>
+        <div class="row justify-content-center">
+          <div class="col-12 col-md-10">
+            <div class="arch-panel">
+              <img src="../imgs/archwhite.png" class="arch-img arch-img-light" alt="Diagram znázorňujúci overovací proces inMediaVeritas: reportér a miestny svedok odosielajú médiá a dôkazy do obsahovo adresovaného úložiska IPFS a overovacieho reťazca kompatibilného s Ethereom, ktoré redakcia preverí pred publikovaním článku s pripojenými dôkazmi, ktoré si môžu verejní čitatelia overiť.">
+              <img src="../imgs/arch_darker.png" class="arch-img arch-img-dark" alt="Diagram znázorňujúci overovací proces inMediaVeritas: reportér a miestny svedok odosielajú médiá a dôkazy do obsahovo adresovaného úložiska IPFS a overovacieho reťazca kompatibilného s Ethereom, ktoré redakcia preverí pred publikovaním článku s pripojenými dôkazmi, ktoré si môžu verejní čitatelia overiť.">
+              <p class="arch-caption">obr. 1 — zachytenie reportérom/svedkom → úložisko IPFS a on-chain záznam dôkazu → kontrola redakciou → publikovaný článok s pripojenými dôkazmi</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- See it in action -->
+    <section class="section" id="demo">
+      <div class="container">
+        <div class="row align-items-center g-5 justify-content-center">
+          <div class="col-12 col-md-5">
+            <span class="demo-badge">Proof of concept</span>
+            <h2 class="section-title mt-1">Pozrite si to v praxi</h2>
+            <p>Toto krátke previedenie zobrazuje celý priebeh cez inMediaVeritas, od začiatku po koniec:</p>
+            <div class="demo-feature-list">
+              <div class="demo-feature-item">
+                <span class="demo-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+                <span>Prihlásenie a výber role</span>
+              </div>
+              <div class="demo-feature-item">
+                <span class="demo-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6l7-3z"/></svg></span>
+                <span>Generovanie zk-SNARK dôkazu identity</span>
+              </div>
+              <div class="demo-feature-item">
+                <span class="demo-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l4.5-4.5L12 16l3-3 5 5"/></svg></span>
+                <span>Zachytenie udalosti</span>
+              </div>
+              <div class="demo-feature-item">
+                <span class="demo-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l4.5 4.5L20 6"/></svg></span>
+                <span>Odoslanie na overenie</span>
+              </div>
+              <div class="demo-feature-item">
+                <span class="demo-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 3l-3 2M12 3l3 2"/><path d="M5 9h14l-1.5 8a3 3 0 0 1-3 2.5h-5a3 3 0 0 1-3-2.5L5 9z"/></svg></span>
+                <span>Hlasovanie o udalostiach ako svedok</span>
+              </div>
+            </div>
+            <p class="demo-note">Ide o skorú verziu, takže očakávajte nedokonalosti — no generovanie dôkazu identity, vytváranie udalostí on-chain a overovanie dôkazov fungujú plne end-to-end.</p>
+          </div>
+          <div class="col-12 col-md-5">
+            <div class="demo-video-frame">
+              <video controls preload="metadata" poster="../imgs/logo.png">
+                <source src="../imgs/demo.mp4" type="video/mp4">
+                Váš prehliadač nepodporuje značku video. <a href="../imgs/demo.mp4">Stiahnuť demo namiesto toho</a>.
+              </video>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Subscribe CTA -->
+    <section class="cta-section">
+      <span class="eyebrow">Pre redakcie</span>
+      <h2>Skráťte čas overovania.<br>Zvýšte dôveru pred publikovaním.</h2>
+      <p class="section-subtitle mx-auto">Získajte pilotný prístup, technické aktualizácie a včasný náhľad na produkt pre vašu redakciu.</p>
+      <a href="subscribe.html" class="btn-primary-custom">Získať skorý prístup</a>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <img src="../imgs/logo_withText-light.png" class="footer-logo theme-logo-light" alt="inMediaVeritas">
+      <img src="../imgs/logo_withText-on-dark.png" class="footer-logo theme-logo-dark" alt="inMediaVeritas">
+      <p class="footer-tagline">Overiteľná mediálna infraštruktúra pre svet post-pravdy.</p>
+      <div class="footer-links">
+        <a href="index.html" class="footer-link">Domov</a>
+        <a href="#how-it-works" class="footer-link">Ako to funguje</a>
+        <a href="team.html" class="footer-link">Tím</a>
+        <a href="https://github.com/InMediaVeritas/Documentation" class="footer-link" target="_blank">Technická dokumentácia</a>
+        <a href="subscribe.html" class="footer-link">Pre redakcie</a>
+      </div>
+      <p class="footer-copy">© 2026 inMediaVeritas. Všetky práva vyhradené.</p>
+    </div>
+  </footer>
+
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

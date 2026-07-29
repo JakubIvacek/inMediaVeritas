@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme');
+      if (t !== 'dark' && t !== 'light') {
+        t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>inMediaVeritas – Odoberať</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../maincss.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar-custom">
+    <div class="nav-brand">
+      <img src="../imgs/logo-light.png" class="navbar-logo theme-logo-light" alt="inMediaVeritas">
+      <img src="../imgs/logo-on-dark.png" class="navbar-logo theme-logo-dark" alt="inMediaVeritas">
+      <span class="navbar-brand-text">inMediaVeritas</span>
+    </div>
+    <div class="nav-right">
+      <a href="../subscribe.html" class="lang-toggle-btn" aria-label="Switch to English">EN</a>
+      <button class="theme-toggle-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Prepnúť tmavý režim">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v3M12 18.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      <button class="nav-hamburger" id="navHamburger" onclick="toggleNav()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-menu">
+        <a href="index.html" class="nav-link-custom">Domov</a>
+        <a href="index.html#how-it-works" class="nav-link-custom">Ako to funguje</a>
+        <a href="index.html#trust" class="nav-link-custom">Technológia</a>
+        <a href="team.html" class="nav-link-custom">Tím</a>
+        <a href="https://github.com/InMediaVeritas/Documentation" class="nav-link-custom" target="_blank">Dokumentácia</a>
+        <a href="subscribe.html" class="nav-subscribe-btn active">Odoberať</a>
+      </div>
+    </div>
+  </nav>
+  <script src="../nav.js"></script>
+  <script src="../theme.js"></script>
+
+  <!-- Hero -->
+  <div class="container subscribe-hero">
+    <span class="eyebrow">Skorý prístup</span>
+    <h1>Zostaňte pri budúcnosti<br>overených médií.</h1>
+    <p class="mx-auto" style="max-width: 480px;">Získajte beta prístup, aktualizácie vývoja a včasný náhľad na produkt.</p>
+  </div>
+
+  <!-- Subscribe Card -->
+  <div class="container pb-5">
+    <div class="subscribe-card">
+
+      <div id="form-area">
+        <label for="emailInput" class="subscribe-label">Vaša e-mailová adresa</label>
+        <input
+          type="email"
+          id="emailInput"
+          class="subscribe-input mb-1"
+          placeholder="vy@priklad.sk"
+          autocomplete="email"
+        >
+        <div class="error-msg" id="errorMsg">Zadajte prosím platnú e-mailovú adresu.</div>
+
+        <div class="mt-4">
+          <label class="subscribe-label mb-2">
+            Som… <span style="font-weight: 400; color: var(--ink-muted)">(nepovinné)</span>
+          </label>
+          <div class="d-flex flex-wrap gap-2" id="roleButtons">
+            <button type="button" class="role-btn" data-role="journalist">Novinár</button>
+            <button type="button" class="role-btn" data-role="developer">Vývojár</button>
+            <button type="button" class="role-btn" data-role="researcher">Výskumník</button>
+            <button type="button" class="role-btn" data-role="curious">Len zvedavý</button>
+          </div>
+        </div>
+
+        <button class="subscribe-btn mt-4" id="subscribeBtn" onclick="handleSubscribe()">
+          Odoberať aktualizácie
+        </button>
+        <p class="privacy-note">Žiadny spam. Žiadne zdieľanie. Len zmysluplné aktualizácie.</p>
+      </div>
+
+      <div class="success-box" id="successBox">
+        Ste na zozname!<br>
+        <span style="font-weight: 400; font-size: 0.9rem; color: var(--ink-muted)">Ozveme sa, keď budeme mať niečo, čo stojí za prečítanie.</span>
+      </div>
+
+    </div>
+
+    <!-- Perks -->
+    <div class="perks">
+      <div class="perk-item">
+        <div class="perk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l4.5 4.5L20 6"/></svg></div>
+        <div class="perk-text">
+          <strong>Skorý beta prístup</strong>
+          <span>Buďte medzi prvými, ktorí otestujú platformu pred verejným spustením.</span>
+        </div>
+      </div>
+      <div class="perk-item">
+        <div class="perk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+        <div class="perk-text">
+          <strong>Aktualizácie vývoja</strong>
+          <span>Sledujte náš pokrok pri zk-SNARKs, integrácii blockchainu a ďalšom.</span>
+        </div>
+      </div>
+      <div class="perk-item">
+        <div class="perk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 3l-3 2M12 3l3 2"/><path d="M5 9h14l-1.5 8a3 3 0 0 1-3 2.5h-5a3 3 0 0 1-3-2.5L5 9z"/></svg></div>
+        <div class="perk-text">
+          <strong>Ovplyvnite produkt</strong>
+          <span>Odoberatelia sú pozývaní do prieskumov, ktoré priamo ovplyvňujú náš plán vývoja.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <img src="../imgs/logo_withText-light.png" class="footer-logo theme-logo-light" alt="inMediaVeritas">
+      <img src="../imgs/logo_withText-on-dark.png" class="footer-logo theme-logo-dark" alt="inMediaVeritas">
+      <p class="footer-tagline">Overiteľná mediálna infraštruktúra pre svet post-pravdy.</p>
+      <div class="footer-links">
+        <a href="index.html" class="footer-link">Domov</a>
+        <a href="team.html" class="footer-link">Tím</a>
+        <a href="https://github.com/InMediaVeritas/Documentation" class="footer-link" target="_blank">Technická dokumentácia</a>
+        <a href="subscribe.html" class="footer-link">Pre redakcie</a>
+      </div>
+      <p class="footer-copy">© 2026 inMediaVeritas. Všetky práva vyhradené.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.role-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.classList.toggle('active');
+      });
+    });
+
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzejMGVwHikMxp7TCDQVGEbUY7JVOJpMuhqxbr9DEfoiqcUWpE5AMdtYKp6NpAP2t_cnA/exec';
+
+    async function handleSubscribe() {
+      const input = document.getElementById('emailInput');
+      const errorMsg = document.getElementById('errorMsg');
+      const btn = document.getElementById('subscribeBtn');
+      const email = input.value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      errorMsg.style.display = 'none';
+
+      if (!emailRegex.test(email)) {
+        errorMsg.textContent = 'Zadajte prosím platnú e-mailovú adresu.';
+        errorMsg.style.display = 'block';
+        input.focus();
+        return;
+      }
+
+      const activeRoles = [...document.querySelectorAll('.role-btn.active')].map(b => b.dataset.role);
+      const role = activeRoles.length ? activeRoles.join(', ') : '—';
+
+      btn.disabled = true;
+      btn.textContent = 'Odosielanie…';
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, role, source: 'website-sk' })
+        });
+
+        document.getElementById('form-area').style.display = 'none';
+        document.getElementById('successBox').style.display = 'block';
+
+      } catch (err) {
+        errorMsg.textContent = 'Niečo sa pokazilo. Skúste to prosím znova.';
+        errorMsg.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Odoberať aktualizácie';
+      }
+    }
+
+    document.getElementById('emailInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') handleSubscribe();
+    });
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
