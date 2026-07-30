@@ -12,9 +12,9 @@
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>inMediaVeritas — Overte pravosť správ, kryptograficky</title>
+  <title>inMediaVeritas — Overte pravosť noviniek, kryptograficky</title>
   <meta name="description" content="inMediaVeritas ukladá médiá do IPFS a on-chain záznamov na Ethereum, následne necháva miestnych svedkov potvrdiť ich pravosť pomocou zero-knowledge dôkazov o oprávnenosti — nielen na základe redakčnej dôvery.">
-  <meta property="og:title" content="inMediaVeritas — Overte pravosť správ, kryptograficky">
+  <meta property="og:title" content="inMediaVeritas — Overte pravosť noviniek, kryptograficky">
   <meta property="og:description" content="Vrstva overovania pre žurnalistiku, postavená na on-chain záznamoch pôvodu, IPFS a dôkazoch oprávnenosti svedkov typu zk-SNARK.">
   <meta property="og:image" content="../imgs/logo_withText.svg">
   <meta property="og:type" content="website">
@@ -58,22 +58,22 @@
 
     <!-- Hero -->
     <section class="hero">
-      <span class="eyebrow">Infraštruktúra pôvodu médií</span>
-      <h1>Overte pravosť správ,<br>kryptograficky.</h1>
-      <p>inMediaVeritas ukladá médiá do IPFS a on-chain záznamu v momente ich zachytenia, následne ich nechá potvrdiť miestnymi svedkami — tí dokazujú svoju oprávnenosť hlasovať pomocou zero-knowledge dôkazov, bez odhalenia svojej identity, namiesto toho, aby ste museli jednoducho dôverovať menu pod článkom.</p>
+      <span class="eyebrow">Infraštruktúra pre overenie pôvodu médií</span>
+      <h1>Overte pravosť noviniek,<br>kryptograficky.</h1>
+      <p>inMediaVeritas uloží médiá do IPFS a on-chain záznamu presne v momente ich zachytenia, následne si vyžiada potvrdenie od miestnych svedkov — tí pomocou zero-knowledge dôkazov preukážu svoje oprávnenie hlasovať bez toho, aby prezradili svoju identitu. Namiesto toho, aby ste museli jednoducho dôverovať menu autora pod článkom, tak dostanete kryptografický dôkaz.</p>
       <div class="d-flex gap-3 justify-content-center flex-wrap">
         <a href="#demo" class="btn-primary-custom">Vyskúšať demo overenia</a>
         <a href="subscribe.html" class="btn-secondary-custom">Pre redakcie</a>
       </div>
 
       <div class="trust-strip">
-        <span class="trust-strip-label">Postavené na recenzovanej kryptografii, nie na marketingových tvrdeniach</span>
+        <span class="trust-strip-label">Postavené na overenej kryptografii, nie na marketingových tvrdeniach</span>
         <div class="tech-chips">
           <span class="tech-chip">Groth16 / BN254 zk-SNARKs</span>
           <span class="tech-chip">IPFS (Kubo)</span>
           <span class="tech-chip">Smart kontrakty Ethereum</span>
         </div>
-        <a href="https://github.com/InMediaVeritas/Documentation" class="paper-link" target="_blank">Článok odoslaný na IEEE BRAINS 2026 →</a>
+        <a href="../imgs/paper.pdf" class="paper-link" target="_blank">Článok odoslaný na IEEE BRAINS 2026 →</a>
       </div>
     </section>
 
@@ -104,7 +104,7 @@
             <div class="card-custom">
               <div class="card-number">Spravodajské agentúry</div>
               <h3>Editori a redakcie</h3>
-              <p>Overujú pôvod a konsenzus svedkov pred publikovaním. Odber prúdu overených príbehov je plánovaný, zatiaľ nie je spustený.</p>
+              <p>Overujú pôvod a konsenzus svedkov pred publikovaním. Odber overených príbehov je plánovaný, zatiaľ nie je spustený.</p>
             </div>
           </div>
         </div>
@@ -117,7 +117,7 @@
     <section class="section text-center" id="how-it-works">
       <span class="eyebrow">Ako funguje overovanie</span>
       <h2 class="section-title">Od príbehu k on-chain dôkazu</h2>
-      <p class="section-subtitle mx-auto">Štyri kroky spájajú originálne médiá reportéra s verejným, nedotknuteľným záznamom — zrozumiteľným na prvý pohľad a overiteľným kýmkoľvek.</p>
+      <p class="section-subtitle mx-auto">Štyri kroky spájajú originálne médiá reportéra s verejným záznamom, na ktorom je každý zásah odhaliteľný — zrozumiteľným na prvý pohľad a overiteľným kýmkoľvek.</p>
 
       <div class="flow-diagram">
         <div class="flow-step">
@@ -181,7 +181,7 @@
           </div>
 
           <div class="trust-links">
-            <a href="https://github.com/InMediaVeritas/Documentation" class="trust-link-item" target="_blank">
+            <a href="../imgs/paper.pdf" class="trust-link-item" target="_blank">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5"/><path d="M6 3h8l5 5v13H6z"/><path d="M9 13h6M9 17h6M9 9h2"/></svg>
               <span>
                 <span class="trust-link-title">Dokumentácia a článok</span>
@@ -211,8 +211,8 @@
         <div class="row justify-content-center">
           <div class="col-12 col-md-10">
             <div class="arch-panel">
-              <img src="../imgs/archwhite.png" class="arch-img arch-img-light" alt="Diagram znázorňujúci overovací proces inMediaVeritas: reportér a miestny svedok odosielajú médiá a dôkazy do obsahovo adresovaného úložiska IPFS a overovacieho reťazca kompatibilného s Ethereom, ktoré redakcia preverí pred publikovaním článku s pripojenými dôkazmi, ktoré si môžu verejní čitatelia overiť.">
-              <img src="../imgs/arch_darker.png" class="arch-img arch-img-dark" alt="Diagram znázorňujúci overovací proces inMediaVeritas: reportér a miestny svedok odosielajú médiá a dôkazy do obsahovo adresovaného úložiska IPFS a overovacieho reťazca kompatibilného s Ethereom, ktoré redakcia preverí pred publikovaním článku s pripojenými dôkazmi, ktoré si môžu verejní čitatelia overiť.">
+              <img src="../imgs/archwhite_sk.png" class="arch-img arch-img-light" alt="Diagram znázorňujúci overovací proces inMediaVeritas: reportér a miestny svedok odosielajú médiá a dôkazy do obsahovo adresovaného úložiska IPFS a overovacieho reťazca kompatibilného s Ethereom, ktoré redakcia preverí pred publikovaním článku s pripojenými dôkazmi, ktoré si môžu verejní čitatelia overiť.">
+              <img src="../imgs/arch_darker_sk.png" class="arch-img arch-img-dark" alt="Diagram znázorňujúci overovací proces inMediaVeritas: reportér a miestny svedok odosielajú médiá a dôkazy do obsahovo adresovaného úložiska IPFS a overovacieho reťazca kompatibilného s Ethereom, ktoré redakcia preverí pred publikovaním článku s pripojenými dôkazmi, ktoré si môžu verejní čitatelia overiť.">
               <p class="arch-caption">obr. 1 — zachytenie reportérom/svedkom → úložisko IPFS a on-chain záznam dôkazu → kontrola redakciou → publikovaný článok s pripojenými dôkazmi</p>
             </div>
           </div>
